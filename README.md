@@ -1,52 +1,121 @@
 # Healthcare Data Analytics & Business Intelligence Portfolio
 
-Hi, I'm Osama Rehan — a clinical manager and Medical Imaging Technology graduate transitioning into **Data Analytics, Business Intelligence, and AI-Assisted Reporting.
+Hi, I'm **Osama Rehan**, a Medical Imaging Technology graduate with experience in healthcare operations, clinical coordination and patient-facing services.
 
-My work takes a "domain-first approach": understanding real clinical and operational workflows *before* writing queries, cleaning data without unsafe assumptions, and building practical, subscription-free reporting pipelines.
+I'm building my career in **Data Analytics, Business Intelligence and AI-assisted reporting**, combining healthcare domain knowledge with practical analytical skills.
 
-## Focus Areas
-- Data Quality & Governance: Referential integrity checks, deduplication, quarantine logging, and non-assumptive handling of missing values (`NULL` vs. genuine `0` vs. `Unknown`).
-- **Healthcare Operations & BI:** Patient utilization, chronic vs. acute condition trends, scheduling bottlenecks, and preventive care coverage.
-- **Practical Tooling:** Microsoft Excel / Google Sheets, SQL (PostgreSQL, MySQL, BigQuery), Python (`pandas`, `numpy`), Looker Studio, and Power BI.
+My approach is domain-first: understanding the underlying business or clinical workflow, assessing data quality before analysis, avoiding unsupported assumptions and translating data into meaningful, practical insights.
 
+## Areas of Focus
 
+- **Data Quality & Data Governance:** Data validation, duplicate detection, referential integrity, missing-value analysis and audit documentation.
+- **Healthcare Analytics:** Patient demographics, encounter patterns, clinical data exploration, healthcare utilization and operational workflows.
+- **Business Intelligence & Reporting:** Excel, Google Sheets, KPI analysis, dashboards and analytical reporting.
+- **AI-Assisted Analytics:** Using AI to support analytical reasoning, explore solutions, review methodologies and improve reporting workflows.
+
+---
 
 ## Featured Project
 
-**What was the core problem?**
+# Synthetic Healthcare EHR Data Analysis & Interactive Dashboard
 
-Healthcare teams often treat raw or synthetic EHR exports as ready for revenue and staffing decisions, risking false conclusions from unverified joins, missing clinical dates, and duplicate logs.
+**Project type:** Healthcare Data Analytics | Data Quality Audit | Business Intelligence
 
-**What business problem did I solve?**
+**Tools:** Python (pandas, NumPy), Google Sheets, Git and GitHub.
 
-I audited 11 linked synthetic EHR tables (171,585 raw rows to 169,406 clean rows across 1,462 patients and 20,524 encounters) and consolidated them into a 5-tab Google Sheets dashboard with explicit governance, KPI caveats, and a plain-language report so stakeholders can separate usable operational metrics from unverified data.
+### 1. Project Overview
 
-**What gaps did I identify?**
+Healthcare datasets can contain missing information, duplicate records, inconsistent identifiers and incomplete reporting periods. If these issues are not investigated before analysis, they can lead to misleading conclusions.
 
-I found a 0.00% `ENCOUNTER` ID match rate between `claims.csv` and `encounters.csv` (20,523 unlinked rows with a flat $100 placeholder), 100% blank claim diagnoses, 1 patient with zero encounters or claims, 2,179 exact duplicate rows across observations and procedures, and a truncated 2017 window (ending November 1) alongside 651 pre-2008 encounters.
+In this project, I conducted a data-quality audit and analytical review of **11 linked synthetic Electronic Health Record (EHR) datasets**.
 
-**What patterns stood out?**
+The objective was to assess data reliability, identify potential quality issues, analyse healthcare utilization patterns and consolidate the results into an interactive Google Sheets dashboard with documented limitations.
 
-Outpatient encounters (8,629) heavily outweighed emergency admissions (694), seasonal flu shots (7,247) led immunizations, and high-volume acute respiratory episodes (such as viral sinusitis at 1,125 records across 686 patients) sat alongside chronic cardiometabolic flags (prediabetes at 458 and hypertension at 373), showing why episode counts must be separated from unique-patient denominators.
+### 2. Dataset Overview
 
+| Metric | Result |
+|---|---:|
+| Source tables | 11 |
+| Raw records | 171,585 |
+| Retained records | 169,406 |
+| Exact duplicate rows identified | 2,179 |
+| Unique patients | 1,462 |
+| Encounters | 20,524 |
+| Reporting period | 1920–November 2017 |
 
+### 3. Key Data Quality Findings
 
+**Duplicate records**
 
-### [Synthetic EHR Healthcare Data Analysis & Interactive Dashboard](https://docs.google.com/spreadsheets/d/1tM1oq5mn5ajN4wYmXu07bGwXjtIje73i_k0uS8JN4Js/edit)
-- **Scope:** Audited 11 linked synthetic EHR CSV tables (`171,585` raw rows → `169,406` clean rows retained) covering `1,462` patients and `20,524` encounters (`1920–Nov 2017`).
-- **Tools:** Python (`pandas`, `numpy`), Google Sheets (5-tab interactive model with dynamic KPI formulas and charts).
-- **Key Highlights:**
-  - Removed `2,179` exact duplicate rows (`2,172` in `observations.csv`, `7` in `procedures.csv`) and established an audit-trail quarantine policy.
-  - Replaced unsafe clinical null assumptions (e.g., treating missing `STOP` dates as "active" or blank encounter reasons as "routine") with typed `NULL`s and separate indicator flags.
-  - Uncovered a **0.00% `ENCOUNTER` ID match rate** between `claims.csv` and `encounters.csv` (`20,523` unlinked rows with a flat `$100` synthetic placeholder fee), **1 patient** with zero encounters/claims, and a truncated `2017` reporting window (Jan–Nov 1).
-  - Delivered an Executive Dashboard, Clinical Insights, Patient Demographics, Data Quality & Cleaning Log, and Plain-Language Final Report.
-- **Scope Note:** Executed as a one-time programmatic Python audit and Google Sheets build (no recurring scheduled triggers configured yet).
+Identified 2,179 exact duplicate rows:
 
-## Tech Stack
-- **Data & Analytics:** SQL (PostgreSQL, BigQuery), Excel, Google Sheets, Python (`pandas`, `numpy`)
-- **BI & Visualization:** Looker Studio, Google Sheets Dashboards
-- **Workflow & Version Control:** Git / GitHub, pgAdmin 4
+- 2,172 in `observations.csv`
+- 7 in `procedures.csv`
 
+Documented the removal decisions and maintained an audit-trail approach to preserve transparency.
+
+**Referential integrity issues**
+
+The `ENCOUNTER` identifier in `claims.csv` produced a 0.00% match rate against `encounters.csv`.
+
+The claims dataset contained 20,523 unlinked records, each carrying a synthetic $100 placeholder fee.
+
+Rather than treating these records as valid encounter-linked claims, I documented the linkage failure and restricted conclusions that depended on this relationship.
+
+**Missing clinical information**
+
+Reviewed missing clinical dates and fields, avoiding assumptions such as:
+
+- Treating missing condition end dates as confirmation that a condition remains active.
+- Treating blank encounter reasons as routine visits.
+- Confusing missing values with genuine zero values or unknown categories.
+
+**Reporting-period limitations**
+
+Identified a truncated 2017 reporting window ending November 1, alongside 651 encounters recorded before 2008.
+
+These limitations were documented to prevent unsupported year-to-year comparisons.
+
+### 4. Healthcare Utilization & Clinical Observations
+
+The exploratory analysis identified several patterns:
+
+| Observation | Result |
+|---|---:|
+| Outpatient encounters | 8,629 |
+| Emergency admissions | 694 |
+| Seasonal flu shot records | 7,247 |
+| Viral sinusitis records | 1,125 |
+| Patients with viral sinusitis | 686 |
+| Prediabetes records | 458 |
+| Hypertension records | 373 |
+
+These observations highlight the importance of distinguishing between record-level activity and unique-patient counts.
+
+For example, the number of condition records should not automatically be interpreted as the number of affected individuals.
+
+All findings are descriptive observations from synthetic data, not clinical conclusions about real patients.
+
+### 5. Dashboard & Deliverables
+
+The analysis was consolidated into a five-tab Google Sheets dashboard and reporting workbook.
+
+**Included sections:**
+
+1. Executive Dashboard — consolidated KPIs and overview.
+2. Clinical Insights — descriptive analysis of selected clinical records.
+3. Patient Demographics — patient population summaries.
+4. Data Quality & Cleaning Log — documented data-quality findings and cleaning decisions.
+5. Final Analytical Report — plain-language findings, limitations and interpretation.
+
+**[View the Interactive Healthcare EHR Dashboard](https://docs.google.com/spreadsheets/d/1tM1oq5mn5ajN4wYmXu07bGwXjtIje73i_k0uS8JN4Js/edit)**
+
+### 6. Methodology & Analytical Approach
+
+The project followed a structured analytical workflow:
+
+1. Dataset inspection and structural assessment.
+2. Identification of missing values and duplicate
 ## Connect
 - LinkedIn: [   www.linkedin.com/in/muhammad-osama-r-6552b6256             ]
 

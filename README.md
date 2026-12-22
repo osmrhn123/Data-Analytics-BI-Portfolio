@@ -9,7 +9,28 @@ My work takes a "domain-first approach": understanding real clinical and operati
 - **Healthcare Operations & BI:** Patient utilization, chronic vs. acute condition trends, scheduling bottlenecks, and preventive care coverage.
 - **Practical Tooling:** Microsoft Excel / Google Sheets, SQL (PostgreSQL, MySQL, BigQuery), Python (`pandas`, `numpy`), Looker Studio, and Power BI.
 
+
+
 ## Featured Project
+
+**What was the core problem?**
+
+Healthcare teams often treat raw or synthetic EHR exports as ready for revenue and staffing decisions, risking false conclusions from unverified joins, missing clinical dates, and duplicate logs.
+
+**What business problem did I solve?**
+
+I audited 11 linked synthetic EHR tables (171,585 raw rows to 169,406 clean rows across 1,462 patients and 20,524 encounters) and consolidated them into a 5-tab Google Sheets dashboard with explicit governance, KPI caveats, and a plain-language report so stakeholders can separate usable operational metrics from unverified data.
+
+**What gaps did I identify?**
+
+I found a 0.00% `ENCOUNTER` ID match rate between `claims.csv` and `encounters.csv` (20,523 unlinked rows with a flat $100 placeholder), 100% blank claim diagnoses, 1 patient with zero encounters or claims, 2,179 exact duplicate rows across observations and procedures, and a truncated 2017 window (ending November 1) alongside 651 pre-2008 encounters.
+
+**What patterns stood out?**
+
+Outpatient encounters (8,629) heavily outweighed emergency admissions (694), seasonal flu shots (7,247) led immunizations, and high-volume acute respiratory episodes (such as viral sinusitis at 1,125 records across 686 patients) sat alongside chronic cardiometabolic flags (prediabetes at 458 and hypertension at 373), showing why episode counts must be separated from unique-patient denominators.
+
+
+
 
 ### [Synthetic EHR Healthcare Data Analysis & Interactive Dashboard](https://docs.google.com/spreadsheets/d/1tM1oq5mn5ajN4wYmXu07bGwXjtIje73i_k0uS8JN4Js/edit)
 - **Scope:** Audited 11 linked synthetic EHR CSV tables (`171,585` raw rows → `169,406` clean rows retained) covering `1,462` patients and `20,524` encounters (`1920–Nov 2017`).

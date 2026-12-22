@@ -1,11 +1,11 @@
 # Healthcare Data Analytics & Business Intelligence Portfolio
 
-Hi, I'm **Osama (Sam)** — a clinical manager and Medical Imaging Technology graduate transitioning into **Data Analytics, Business Intelligence, and AI-Assisted Reporting**.
+Hi, I'm Osama Rehan — a clinical manager and Medical Imaging Technology graduate transitioning into **Data Analytics, Business Intelligence, and AI-Assisted Reporting.
 
-My work takes a **domain-first approach**: understanding real clinical and operational workflows *before* writing queries, cleaning data without unsafe assumptions, and building practical, subscription-free reporting pipelines.
+My work takes a "domain-first approach": understanding real clinical and operational workflows *before* writing queries, cleaning data without unsafe assumptions, and building practical, subscription-free reporting pipelines.
 
 ## Focus Areas
-- **Data Quality & Governance:** Referential integrity checks, deduplication, quarantine logging, and non-assumptive handling of missing values (`NULL` vs. genuine `0` vs. `Unknown`).
+- Data Quality & Governance: Referential integrity checks, deduplication, quarantine logging, and non-assumptive handling of missing values (`NULL` vs. genuine `0` vs. `Unknown`).
 - **Healthcare Operations & BI:** Patient utilization, chronic vs. acute condition trends, scheduling bottlenecks, and preventive care coverage.
 - **Practical Tooling:** Microsoft Excel / Google Sheets, SQL (PostgreSQL, MySQL, BigQuery), Python (`pandas`, `numpy`), Looker Studio, and Power BI.
 
@@ -27,5 +27,5 @@ My work takes a **domain-first approach**: understanding real clinical and opera
 - **Workflow & Version Control:** Git / GitHub, pgAdmin 4
 
 ## Connect
-- **LinkedIn:** [Add your LinkedIn URL]
-- **Instagram:** [@OsmRhn](https://instagram.com/OsmRhn)
+- LinkedIn: [   www.linkedin.com/in/muhammad-osama-r-6552b6256             ]
+
